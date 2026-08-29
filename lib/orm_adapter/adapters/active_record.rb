@@ -14,7 +14,9 @@ module OrmAdapter
 
     # @see OrmAdapter::Base#get
     def get(id)
-      klass.where(klass.primary_key => wrap_key(id)).first
+      get!(id)
+    rescue ::ActiveRecord::RecordNotFound
+      nil
     end
 
     # @see OrmAdapter::Base#find_first
