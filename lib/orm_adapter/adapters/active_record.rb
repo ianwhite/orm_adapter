@@ -34,7 +34,7 @@ module OrmAdapter
 
     # @see OrmAdapter::Base#destroy
     def destroy(object)
-      object.destroy && true if valid_object?(object)
+      object.destroy && true if object.is_a?(klass)
     end
 
   protected
