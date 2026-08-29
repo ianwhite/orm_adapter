@@ -51,9 +51,10 @@ module OrmAdapter
 
     # Introspects the klass to convert and objects in conditions into foreign key and type fields
     def conditions_to_fields(conditions)
-      fields = {}
+      fields = conditions.dup
       conditions.each do |key, value|
         if value.is_a?(::ActiveRecord::Base) && (assoc = klass.reflect_on_association(key.to_sym)) && assoc.belongs_to?
+          fields.delete(key)
 
           if ::ActiveRecord::VERSION::STRING < "3.1"
             fields[assoc.primary_key_name] = value.send(value.class.primary_key)
@@ -63,8 +64,6 @@ module OrmAdapter
             fields[assoc.foreign_type] = value.class.base_class.name.to_s if assoc.options[:polymorphic]
           end
 
-        else
-          fields[key] = value
         end
       end
       fields
