@@ -92,6 +92,7 @@ module OrmAdapter
     # with optional :conditions, :order, :limit and :offset keys,
     # returns conditions, normalized order, limit and offset
     def extract_conditions!(options = {})
+      options = options.dup
       order      = normalize_order(options.delete(:order))
       limit      = options.delete(:limit)
       offset     = options.delete(:offset)
