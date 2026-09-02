@@ -71,7 +71,7 @@ module OrmAdapter
     end
 
     def order_clause(order)
-      order.map {|pair| "#{pair[0]} #{pair[1]}"}.join(",")
+      order.map {|pair| klass.arel_table[pair[0]].send(pair[1]) }
     end
   end
 end
