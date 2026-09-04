@@ -2,6 +2,8 @@ require 'active_record'
 
 module OrmAdapter
   class ActiveRecord < Base
+    ORDER_DIRECTIONS = %w[asc desc].freeze
+
     # Return list of column/property names
     def column_names
       klass.column_names
@@ -71,7 +73,14 @@ module OrmAdapter
     end
 
     def order_clause(order)
-      order.map {|pair| "#{pair[0]} #{pair[1]}"}.join(",")
+      order.map do |pair|
+        direction = pair[1].to_s.downcase
+        unless ORDER_DIRECTIONS.include?(direction)
+          raise ArgumentError, "Invalid order direction: #{pair[1].inspect}"
+        end
+
+        klass.arel_table[pair[0]].public_send(direction)
+      end
     end
   end
 end
