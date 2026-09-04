@@ -38,6 +38,14 @@ else
         let(:note_class) { Note }
       end
 
+      describe "#order_clause" do
+        it "should reject unsupported order directions" do
+          lambda {
+            User.to_adapter.send(:order_clause, [[:name, :delete]])
+          }.should raise_error(ArgumentError)
+        end
+      end
+
       describe "#conditions_to_fields" do
         describe "with non-standard association keys" do
           class PerverseNote < Note
